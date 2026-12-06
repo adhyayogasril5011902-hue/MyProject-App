@@ -2,31 +2,32 @@ pipeline {
     agent any
 
     stages {
+
         stage('Checkout') {
             steps {
-                echo 'Fetching source code'
+                echo 'Getting source code from GitHub'
             }
         }
 
         stage('Install Dependencies') {
             steps {
-                echo 'Installing Flask'
-            }
-        }
-
-        stage('Build') {
-            steps {
-                echo 'Building application'
+                bat 'python -m pip install -r requirement.txt'
             }
         }
 
         stage('Test') {
             steps {
-                echo 'Testing application'
+                bat 'python -m py_compile app.py'
             }
         }
 
-        stage('Complete') {
+        stage('Build') {
+            steps {
+                echo 'Python application build completed'
+            }
+        }
+
+        stage('Success') {
             steps {
                 echo 'CI/CD Pipeline Completed Successfully!'
             }

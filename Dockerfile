@@ -8,6 +8,6 @@ RUN pip install --no-cache-dir -r requirement.txt
 
 COPY . .
 
-EXPOSE 5000
+EXPOSE 5001
 
 CMD ["python", "app.py"]
